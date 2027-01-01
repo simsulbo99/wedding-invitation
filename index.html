@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="./simplify.css?v=8-album-ux">
   <link rel="stylesheet" href="./opening.css?v=4-intro125">
   <link rel="stylesheet" href="./refine.css?v=8.2-album-size">
-  <link rel="stylesheet" href="./accounts.css?v=5">
+  <link rel="stylesheet" href="./accounts.css?v=6">
   <link rel="stylesheet" href="./rsvp.css?v=7-spacing">
   <link rel="stylesheet" href="./guestbook.css?v=5-lightbox">
   <link rel="stylesheet" href="./bgm.css?v=9-transparent-korean">
@@ -202,13 +202,36 @@ letter-spacing: -.035em;
           <details class="gift-account">
             <summary><span>신부측 계좌</span><span class="gift-account-toggle" aria-hidden="true">+</span></summary>
             <div class="gift-account-content">
-              <dl>
-                <div><dt>은행</dt><dd>[신부측 은행명]</dd></div>
-                <div><dt>계좌번호</dt><dd class="gift-account-number">[신부측 계좌번호]</dd></div>
-                <div><dt>예금주</dt><dd>[신부측 예금주]</dd></div>
-              </dl>
-              <button class="gift-account-copy" type="button" disabled>계좌번호 복사</button>
-              <p class="gift-account-feedback" role="status" aria-live="polite"></p>
+              <div class="gift-account-entry">
+                <p class="gift-account-owner">신부 아버지</p>
+                <dl>
+                  <div><dt>은행</dt><dd>국민은행</dd></div>
+                  <div><dt>계좌번호</dt><dd class="gift-account-number">903802-01-266610</dd></div>
+                  <div><dt>예금주</dt><dd>현진성</dd></div>
+                </dl>
+                <button class="gift-account-copy" type="button" disabled>계좌번호 복사</button>
+                <p class="gift-account-feedback" role="status" aria-live="polite"></p>
+              </div>
+              <div class="gift-account-entry">
+                <p class="gift-account-owner">신부 어머니</p>
+                <dl>
+                  <div><dt>은행</dt><dd>신한은행</dd></div>
+                  <div><dt>계좌번호</dt><dd class="gift-account-number">110-006-402477</dd></div>
+                  <div><dt>예금주</dt><dd>유지윤</dd></div>
+                </dl>
+                <button class="gift-account-copy" type="button" disabled>계좌번호 복사</button>
+                <p class="gift-account-feedback" role="status" aria-live="polite"></p>
+              </div>
+              <div class="gift-account-entry">
+                <p class="gift-account-owner">신부</p>
+                <dl>
+                  <div><dt>은행</dt><dd>하나은행</dd></div>
+                  <div><dt>계좌번호</dt><dd class="gift-account-number">203-910513-09607</dd></div>
+                  <div><dt>예금주</dt><dd>현서하</dd></div>
+                </dl>
+                <button class="gift-account-copy" type="button" disabled>계좌번호 복사</button>
+                <p class="gift-account-feedback" role="status" aria-live="polite"></p>
+              </div>
             </div>
           </details>
         </div>
@@ -335,7 +358,7 @@ letter-spacing: -.035em;
   
   <script src="./rsvp.js?v=3" defer></script>
   <script src="./guestbook.js?v=3-lightbox" defer></script>
-  <script src="./accounts.js?v=5" defer></script>
+  <script src="./accounts.js?v=6" defer></script>
   <script src="./bridge.js?v=3-15s" defer></script>
   <script src="./app-shell.js?v=2" defer></script>
 </body>

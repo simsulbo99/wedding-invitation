@@ -68,6 +68,18 @@
   font-size: 20px;
 }
 .invitation-page .gift-account-content { padding: 0 3px 24px; }
+/* A side may list several accounts (e.g. bride's father, mother, bride). */
+.invitation-page .gift-account-entry + .gift-account-entry {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #c7dfd8;
+}
+.invitation-page .gift-account-owner {
+  margin: 0 0 9px;
+  color: #28766c;
+  font: 500 13px/1.5 var(--kr, Georgia, serif);
+  letter-spacing: .02em;
+}
 .invitation-page .gift-account dl { display: grid; gap: 9px; margin: 0; }
 .invitation-page .gift-account dl > div {
   display: grid;
