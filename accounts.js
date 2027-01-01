@@ -1,7 +1,7 @@
 'use strict';
 /* Wedding Invitation v5: preserve account copy and add direct KakaoPay links. */
 (() => {
-  // EDIT LINKS HERE. Leave an unavailable recipient's link empty to disable it.
+  // EDIT LINKS HERE. Leave an unavailable recipient's link empty to omit the button.
   const KAKAOPAY_LINKS = Object.freeze({
     groom: 'https://qr.kakaopay.com/Ej70Wbz5P',
     bride: ''
@@ -75,7 +75,9 @@
     if (!lastCopyButton) return;
 
     const link = validKakaoPayLink(KAKAOPAY_LINKS[side]);
-    const pay = document.createElement(link ? 'a' : 'button');
+    // No link for this side: render no KakaoPay button at all (no disabled placeholder).
+    if (!link) return;
+    const pay = document.createElement('a');
     pay.className = 'gift-account-kakaopay';
     const logo = document.createElement('img');
     logo.src = './images/kakaotalk-mark.svg';
@@ -84,18 +86,11 @@
     const title = document.createElement('span');
     title.textContent = '카카오페이로 송금하기';
     pay.append(logo, title);
-    if (link) {
-      pay.href = link;
-      // Open the provider separately, preserving the invitation and its music.
-      pay.target = '_blank';
-      pay.rel = 'noopener noreferrer';
-      pay.setAttribute('aria-label', (side === 'groom' ? '신랑측' : '신부측') + ' 카카오페이로 송금하기');
-    } else {
-      pay.type = 'button';
-      pay.disabled = true;
-      pay.title = '카카오페이 송금 링크 준비 중';
-      pay.setAttribute('aria-label', (side === 'groom' ? '신랑측' : '신부측') + ' 카카오페이 송금 링크 준비 중');
-    }
+    pay.href = link;
+    // Open the provider separately, preserving the invitation and its music.
+    pay.target = '_blank';
+    pay.rel = 'noopener noreferrer';
+    pay.setAttribute('aria-label', (side === 'groom' ? '신랑측' : '신부측') + ' 카카오페이로 송금하기');
     // Directly below the existing account copy button; feedback stays below both.
     // When a side lists several accounts, the action sits below the last account's copy button.
     lastCopyButton.insertAdjacentElement('afterend', pay);

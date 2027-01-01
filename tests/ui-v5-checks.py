@@ -151,9 +151,8 @@ with sync_playwright() as p:
             check('%s groom pay full width of content' % label,
                   abs(groom['payW'] - groom['contentInnerWidth']) <= 2,
                   (groom['payW'], groom['contentInnerWidth']))
-            check('%s bride pay disabled button' % label,
-                  bride['tag'] == 'BUTTON' and bride['disabled'] is True and not bride['href'], bride)
-            check('%s bride logo present' % label, bool(bride['img']) and bride['img']['nw'] > 0, bride['img'])
+            check('%s bride has no kakaopay button' % label,
+                  bride['tag'] is None and bride['img'] is None, bride)
             check('%s pay sits below copy' % label, groom['order'] == 'copy-then-pay', groom['order'])
             check('%s no console/page errors (invitation)' % label, not errors, errors[:3])
         # ---- groom account details + copy button must be live
